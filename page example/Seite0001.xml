@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<PcGts xmlns="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15" 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15 http://schema.primaresearch.org/PAGE/gts/pagecontent/2013-07-15/pagecontent.xsd">
+    <Metadata>
+        <Creator>prov=University of Rostock/Institute of Mathematics/CITlab/Gundram Leifert/gundram.leifert@uni-rostock.de:name=Comb_Gothic_Script(htr_id=3156)::::v=2.4.2 prov=University of Rostock/Institute of Mathematics/CITlab/Tobias Gruening/tobias.gruening@uni-rostock.de:name=de.uros.citlab.module.baseline2polygon.B2PSeamMultiOriented:v=2.4.2 prov=University of Rostock/Institute of Mathematics/CITlab/Gundram Leifert/gundram.leifert@uni-rostock.de:name=German Kurrent (Reichsgericht)(htr_id=78)::::v=2.4.2 prov=University of Rostock/Institute of Mathematics/CITlab/Tobias Gruening/tobias.gruening@uni-rostock.de:name=de.uros.citlab.module.baseline2polygon.B2PSeamMultiOriented:v=2.4.2 prov=University of Rostock/Institute of Mathematics/CITlab/Tobias Gruening/tobias.gruening@uni-rostock.de:name=/net_tf/LA73_249_0mod360.pb:de.uros.citlab.segmentation.CITlab_LA_ML:v=2.4.2
+TRP</Creator>
+        <Created>2019-08-22T16:24:40.730+03:00</Created>
+        <LastChange>2019-08-22T15:31:45.170+02:00</LastChange>
+        <TranskribusMetadata docId="199626" pageId="8319173" pageNr="1" tsid="14379170" status="IN_PROGRESS" userId="22316" imgUrl="https://files.transkribus.eu/Get?id=NHSKTCOXEEWFOVXGNTEHGBHM&amp;fileType=view" xmlUrl="https://files.transkribus.eu/Get?id=LJJJFVWZYIBIWEXRLZAIZJPL" imageId="5253786"/>
+    </Metadata>
+    <Page imageFilename="Seite0001.JPG" imageWidth="2538" imageHeight="3551">
+        <ReadingOrder>
+            <OrderedGroup id="ro_1569837269485" caption="Regions reading order">
+                <RegionRefIndexed index="0" regionRef="r1"/>
+            </OrderedGroup>
+        </ReadingOrder>
+        <TextRegion orientation="0.0" id="r1" custom="readingOrder {index:0;}">
+            <Coords points="367,224 367,2806 1835,2806 1835,224"/>
+            <TextLine id="r1l1" custom="readingOrder {index:0;}">
+                <Coords points="1131,296 1282,285 1347,309 1394,287 1411,303 1492,313 1525,289 1554,300 1602,280 1602,235 1493,218 1414,225 1369,183 1336,194 1309,181 1285,196 1225,168 1131,176"/>
+                <Baseline points="1140,297 1165,292 1190,290 1215,288 1240,288 1265,288 1290,290 1315,292 1340,294 1366,297 1391,298 1416,300 1441,300 1466,300 1491,299 1516,295 1541,291 1566,284 1592,274"/>
+                <TextEquiv>
+                    <Unicode>zSz</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="r1l2" custom="readingOrder {index:1;}">
+                <Coords points="719,633 1358,603 1423,641 1589,613 1843,652 1843,532 1619,462 1423,590 1224,462 1044,516 977,463 861,507 719,464"/>
+                <Baseline points="729,636 784,631 839,627 894,622 950,618 1005,614 1060,611 1116,609 1171,606 1226,605 1282,604 1337,604 1392,604 1447,606 1503,607 1558,610 1613,613 1669,617 1724,623 1779,629 1835,636"/>
+                <TextEquiv>
+                    <Unicode> tet. vive rliy.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="r1l3" custom="readingOrder {index:2;}">
+                <Coords points="527,726 725,758 941,709 1758,729 1790,650 1156,611 722,659 612,619 526,686"/>
+                <Baseline points="536,713 598,715 660,717 722,717 785,716 847,715 909,713 971,712 1034,709 1096,707 1158,705 1220,702 1283,700 1345,699 1407,698 1469,698 1532,699 1594,701 1656,704 1718,708 1781,715"/>
+                <TextEquiv>
+                    <Unicode>uih lo esan d ale</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="r1l4" custom="readingOrder {index:3;}">
+                <Coords points="568,851 1310,787 1590,791 1738,838 1832,786 1798,724 1576,706 1369,761 1018,715 766,762 567,740"/>
+                <Baseline points="578,821 640,819 702,815 764,813 827,810 889,808 951,805 1013,803 1076,801 1138,799 1200,798 1262,797 1325,796 1387,796 1449,796 1511,797 1574,798 1636,799 1698,802 1760,805 1823,809"/>
+                <TextEquiv>
+                    <Unicode>der latl donen Aus vbhe.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="r1l5" custom="readingOrder {index:4;}">
+                <Coords points="746,910 830,919 917,889 946,913 995,901 1081,923 1175,897 1261,942 1341,952 1340,817 1207,838 1122,804 1036,834 978,812 896,840 745,843"/>
+                <Baseline points="755,899 783,899 812,898 841,898 870,898 899,897 927,897 956,897 985,896 1014,896 1043,895 1071,895 1100,895 1129,895 1158,895 1187,895 1215,895 1244,895 1273,896 1302,896 1331,897"/>
+                <TextEquiv>
+                    <Unicode>iebl or </Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="r1l6" custom="readingOrder {index:5;}">
+                <Coords points="641,1257 833,1185 939,1213 1189,1165 1553,1215 1693,1170 1688,1052 1573,1006 1448,1074 1187,1085 1118,1055 1052,1084 978,1027 805,1102 634,1096"/>
+                <Baseline points="647,1193 698,1186 750,1179 802,1174 854,1169 905,1164 957,1160 1009,1157 1061,1155 1112,1152 1164,1150 1216,1148 1268,1147 1319,1146 1371,1145 1423,1144 1475,1142 1526,1141 1578,1140 1630,1139 1682,1138"/>
+                <TextEquiv>
+                    <Unicode>Sie Gen vom ldl</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="r1l7" custom="readingOrder {index:6;}">
+                <Coords points="360,1459 629,1378 1816,1365 1829,1295 1704,1245 1516,1301 1089,1253 932,1303 607,1279 540,1333 354,1272"/>
+                <Baseline points="367,1393 439,1392 512,1391 585,1389 657,1386 730,1383 803,1380 875,1377 948,1374 1021,1371 1094,1367 1166,1365 1239,1362 1312,1359 1384,1357 1457,1356 1530,1355 1602,1355 1675,1355 1748,1357 1821,1359"/>
+                <TextEquiv>
+                    <Unicode>jebr sacvb e uecu von de</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="r1l8" custom="readingOrder {index:7;}">
+                <Coords points="469,1503 575,1551 775,1458 938,1511 1190,1450 1252,1486 1399,1450 1720,1485 1808,1421 1540,1370 1078,1414 561,1387 467,1432"/>
+                <Baseline points="478,1469 544,1471 610,1472 676,1472 742,1471 808,1469 874,1467 940,1465 1006,1462 1072,1460 1139,1457 1205,1455 1271,1453 1337,1451 1403,1450 1469,1450 1535,1450 1601,1452 1667,1454 1733,1458 1800,1463"/>
+                <TextEquiv>
+                    <Unicode>liii r. lutrikrrdd chundi v</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="r1l9" custom="readingOrder {index:8;}">
+                <Coords points="427,1640 559,1579 631,1640 728,1586 895,1634 979,1578 1190,1577 1306,1655 1516,1575 1573,1615 1762,1579 1731,1479 1572,1529 1380,1470 1186,1537 1003,1472 862,1546 729,1497 575,1550 426,1532"/>
+                <Baseline points="435,1587 500,1587 566,1586 632,1584 698,1582 764,1580 830,1578 895,1576 961,1573 1027,1571 1093,1569 1159,1567 1225,1566 1291,1565 1356,1565 1422,1565 1488,1566 1554,1567 1620,1570 1686,1574 1752,1578"/>
+                <TextEquiv>
+                    <Unicode>grgtrn  lr al ad</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="r1l10" custom="readingOrder {index:9;}">
+                <Coords points="369,1979 471,2021 605,1952 1078,2002 1251,1953 1316,2008 1738,1964 1700,1875 1575,1879 1451,1811 1307,1867 975,1831 907,1883 747,1838 645,1892 565,1839 369,1830"/>
+                <Baseline points="378,1948 445,1950 513,1953 580,1954 648,1955 716,1956 783,1957 851,1957 918,1957 986,1957 1054,1957 1121,1957 1189,1956 1256,1956 1324,1955 1391,1955 1459,1954 1527,1954 1594,1954 1662,1954 1730,1954"/>
+                <TextEquiv>
+                    <Unicode>err krcich von rant.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="r1l11" custom="readingOrder {index:10;}">
+                <Coords points="445,2052 544,2110 716,2043 808,2104 863,2055 928,2098 1140,2052 1232,2104 1327,2050 1700,2091 1714,1993 1317,2007 1249,1953 1070,2002 894,1952 446,2012"/>
+                <Baseline points="454,2034 516,2037 579,2040 641,2042 704,2044 766,2045 829,2046 891,2047 954,2048 1016,2048 1079,2049 1141,2049 1204,2049 1266,2049 1329,2050 1391,2050 1454,2051 1516,2052 1579,2053 1641,2054 1704,2056"/>
+                <TextEquiv>
+                    <Unicode>ry vers pr vdr ferd kn</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="r1l12" custom="readingOrder {index:11;}">
+                <Coords points="440,2166 810,2132 1246,2192 1464,2140 1702,2230 1703,2088 1627,2060 1318,2058 1230,2104 1165,2065 1007,2100 863,2060 734,2113 441,2073"/>
+                <Baseline points="450,2139 512,2141 574,2142 636,2143 698,2144 761,2144 823,2145 885,2145 947,2145 1009,2145 1072,2146 1134,2146 1196,2146 1258,2147 1320,2148 1383,2149 1445,2150 1507,2152 1569,2154 1631,2157 1694,2160"/>
+                <TextEquiv>
+                    <Unicode>rn nd liarult. erl vll.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="r1l13" custom="readingOrder {index:12;}">
+                <Coords points="436,2277 1068,2237 1259,2304 1351,2255 1530,2301 1756,2283 1757,2223 1474,2164 1172,2190 982,2140 894,2202 656,2142 590,2183 438,2164"/>
+                <Baseline points="445,2240 510,2239 575,2238 640,2237 705,2237 770,2236 835,2235 900,2235 965,2234 1030,2234 1096,2235 1161,2235 1226,2236 1291,2238 1356,2240 1421,2243 1486,2246 1551,2250 1616,2255 1681,2260 1747,2267"/>
+                <TextEquiv>
+                    <Unicode>Kbrges dikrlcn t v iia.</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="r1l14" custom="readingOrder {index:13;}">
+                <Coords points="442,2343 493,2367 689,2366 744,2401 827,2361 984,2388 1117,2356 1105,2251 916,2250 753,2286 698,2248 603,2285 520,2274 471,2301 442,2282"/>
+                <Baseline points="450,2327 482,2328 515,2328 548,2329 581,2329 614,2328 647,2328 680,2327 713,2327 746,2326 779,2325 811,2325 844,2324 877,2324 910,2324 943,2324 976,2325 1009,2326 1042,2328 1075,2330 1108,2333"/>
+                <TextEquiv>
+                    <Unicode>r ō ie ale</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="r1l15" custom="readingOrder {index:14;}">
+                <Coords points="439,2617 562,2634 643,2589 722,2645 959,2616 1028,2666 1163,2605 1430,2649 1476,2608 1689,2613 1690,2557 1502,2474 1407,2516 1187,2456 1063,2498 916,2479 826,2529 540,2450 441,2473"/>
+                <Baseline points="449,2589 510,2590 572,2591 633,2592 695,2593 756,2593 818,2594 879,2595 941,2596 1002,2596 1064,2597 1126,2598 1187,2599 1249,2600 1310,2601 1372,2602 1433,2604 1495,2605 1556,2607 1618,2608 1680,2610"/>
+                <TextEquiv>
+                    <Unicode>la zen rvr̄ ihailin</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="r1l16" custom="readingOrder {index:15;}">
+                <Coords points="446,2717 568,2739 641,2691 784,2752 1001,2713 1266,2772 1508,2718 1699,2732 1700,2657 1629,2676 1568,2624 1427,2668 1366,2616 1217,2641 1155,2607 1011,2665 959,2616 725,2645 641,2588 447,2654"/>
+                <Baseline points="455,2686 516,2687 578,2687 640,2688 702,2688 763,2688 825,2688 887,2688 949,2688 1010,2688 1072,2688 1134,2689 1196,2690 1257,2691 1319,2692 1381,2694 1443,2697 1504,2700 1566,2704 1628,2708 1690,2713"/>
+                <TextEquiv>
+                    <Unicode> ur fiil r er igy lac</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextLine id="r1l17" custom="readingOrder {index:16;}">
+                <Coords points="445,2819 545,2807 629,2831 694,2797 801,2827 912,2810 996,2825 1094,2799 1095,2753 1066,2757 1006,2714 931,2734 851,2720 771,2753 641,2691 555,2744 446,2743"/>
+                <Baseline points="455,2784 486,2782 518,2780 549,2779 581,2778 612,2777 644,2777 675,2777 707,2777 738,2778 770,2778 802,2779 833,2780 865,2781 896,2781 928,2782 959,2783 991,2783 1022,2784 1054,2784 1086,2784"/>
+                <TextEquiv>
+                    <Unicode>v̄ hruav lu iun</Unicode>
+                </TextEquiv>
+            </TextLine>
+            <TextEquiv>
+                <Unicode>zSz
+ tet. vive rliy.
+uih lo esan d ale
+der latl donen Aus vbhe.
+iebl or 
+Sie Gen vom ldl
+jebr sacvb e uecu von de
+liii r. lutrikrrdd chundi v
+grgtrn  lr al ad
+err krcich von rant.
+ry vers pr vdr ferd kn
+rn nd liarult. erl vll.
+Kbrges dikrlcn t v iia.
+r ō ie ale
+la zen rvr̄ ihailin
+ ur fiil r er igy lac
+v̄ hruav lu iun</Unicode>
+            </TextEquiv>
+        </TextRegion>
+    </Page>
+</PcGts>

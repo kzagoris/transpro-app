@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transpro Toolkit for Ground Truth Images</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        h2 {
+            color: #34495e;
+            font-size: 1.4rem;
+            margin: 2rem 0 1rem 0;
+            font-weight: 600;
+        }
+
+        h3 {
+            color: #34495e;
+            font-size: 1.2rem;
+            margin: 1.5rem 0 0.8rem 0;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        h4 {
+            color: #2c3e50;
+            font-size: 1.1rem;
+            margin: 1.2rem 0 0.6rem 0;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            text-align: justify;
+            text-indent: 1.5em;
+        }
+
+        .intro p, .no-indent p {
+            text-indent: 0;
+        }
+
+        .figure {
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .figure img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .caption {
+            font-style: italic;
+            color: #666;
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+            text-align: center;
+            text-indent: 0;
+            font-weight: 500;
+        }
+
+        .stages-list {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+        }
+
+        .stages-list li {
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+        }
+
+        .inline-image {
+            vertical-align: middle;
+            margin: 0 2px;
+            max-height: 20px;
+        }
+
+        .side-by-side {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .side-by-side img {
+            max-width: 48%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .math {
+            font-style: italic;
+            color: #2c3e50;
+        }
+
+        .footnotes {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #ddd;
+            font-size: 0.9rem;
+        }
+
+        .footnotes h3 {
+            margin-bottom: 1rem;
+        }
+
+        .footnote {
+            margin-bottom: 1rem;
+            text-indent: 0;
+        }
+
+        .xml-section {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-left: 4px solid #3498db;
+            border-radius: 4px;
+        }
+
+        .xml-section h3 {
+            color: #2980b9;
+            margin-top: 0;
+        }
+
+        .feature-box {
+            background-color: #ecf0f1;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+            border-left: 3px solid #e74c3c;
+        }
+
+        .algorithm-box {
+            background-color: #f4f4f4;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .highlight {
+            background-color: #fff3cd;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .side-by-side {
+                flex-direction: column;
+            }
+
+            .side-by-side img {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Transpro Toolkit for Ground Truth Images</h1>
+        </header>
+
+        <section class="intro">
+            <p>For the needs of transcribing the Byzantine text of the Eparch, an application was created to help associate the manuscript text with its transcription. The <strong><em>Transpro</em></strong> tool can detect text at the page, line, and word levels, with the ability to export a PAGE.xml file from which we obtain all the information of interest for further processing. The structure of this file is analyzed in detail below.</p>
+        </section>
+
+        <section>
+            <h2><em>Transpro</em>: the application</h2>
+            <p>This section describes the application in detail and how, using four different methodologies, it can transcribe the Byzantine text of the Eparch.</p>
+
+            <p>Figure 1 shows the initial window of the tool.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image001.png" alt="Initial appearance of the tool">
+                <p class="caption">Figure 1. Initial appearance of the tool</p>
+            </div>
+
+            <p>The user can load the images for creating the images' ground truth via the <img src="Transpro_gr_files/image002.png" alt="load icon" class="inline-image"> icon, as shown in Figure 2.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image003.png" alt="Loading images">
+                <p class="caption">Figure 2. Loading the image dataset for ground-truth creation.</p>
+            </div>
+
+            <p>The data folder contains the document images as well as auxiliary files used by the program that store information for their segmentation and transcription.</p>
+
+            <p>Figure 3 shows the initial state of the process. The goal of the application is to associate the words on the right with the original image by placing them in separate bounding boxes. The final result of a successful transcription should look like Figure 4.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image004.png" alt="Initial stage of the process">
+                <p class="caption">Figure 3. The initial stage of the segmentation process. On the left, the original image with the text; on the right, the transcription text.</p>
+            </div>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image005.png" alt="Final successful transcription">
+                <p class="caption">Figure 4. Final successful transcription of the text</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Technical Description</h2>
+            <p>To achieve this goal, the program first detects the coordinates of the words in the document image as rectangles (as shown in Figure 4) using an innovative parametrization of the well-known X–Y Cut algorithm<sup><a href="#ref1">1</a></sup> called <span class="highlight">Staged XY-Cut</span>. Once the word rectangles are detected, an innovative algorithm is used to match the segmented words with the words of the transcription text.</p>
+
+            <p>The Staged XY-Cut is based on injecting information (feedback) at various stages of the method, not only from the user but also from the available plain text, in order to optimize the success of the final result.</p>
+
+            <p>It is inspired by the observation that the time required for a user to produce a fully and successfully segmented document is shorter than automatically applying the X–Y Cut method and subsequently correcting the result.</p>
+
+            <h3>Stages of the Staged XY-Cut</h3>
+            <p class="no-indent">In detail, the Staged XY-Cut consists of three different stages:</p>
+
+            <ol class="stages-list">
+                <li><strong>Region Detection</strong></li>
+                <li><strong>Lines Detection</strong></li>
+                <li><strong>Words Detection</strong></li>
+            </ol>
+
+            <p class="no-indent">A detailed description of each stage follows.</p>
+
+            <h3><em>Region Detection</em></h3>
+            <p>In the first stage, the user confirms the main region that encloses all the text on the page, as shown in Figure 5.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image006.png" alt="Defining the text region">
+                <p class="caption">Figure 5. User-defined text region (Region).</p>
+            </div>
+
+            <p>Initially, the text region is dynamically computed using the binary form of the document image via a binarization algorithm<sup><a href="#ref2">2</a></sup> and applying connected component filtering to detect the foreground of the document. The foreground corresponds to the text it contains. The result of the above process is proposed to the user, who can correct it.</p>
+
+            <h3><em>Lines Detection</em></h3>
+            <p>Once the user confirms the previous step, the lines contained within the region are computed. This is achieved by using the histogram of the vertical projection of the binary image of the text contained within the region, as shown in Figure 6.</p>
+
+            <div class="side-by-side">
+                <img src="Transpro_gr_files/image007.png" alt="Binary form of the text">
+                <img src="Transpro_gr_files/image008.png" alt="Vertical projection">
+            </div>
+            <p class="caption">Figure 6. The binary form of the text in the user-selected region (left) and its vertical projection (right).</p>
+
+            <p>As can be clearly seen in Figure 6, the local peaks of the histogram correspond to the text lines. To successfully separate the lines, statistics from the provided transcribed text are used. If the text contains <span class="math">λ</span> lines and the region height is <span class="math">P<sub>height</sub></span>, we expect the local maxima to occur at intervals of approximately <span class="math">P<sub>height</sub>/λ</span>. After locating the local maxima, to compute the line rectangles we find the local minima between pairs of local maxima. Finally, the result is presented to the user (Figure 7) where any inaccuracies can be corrected.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image012.png" alt="Result of line detection">
+                <p class="caption">Figure 7. The result of line detection is presented to the user for correction.</p>
+            </div>
+
+            <h3><em>Words Detection</em></h3>
+            <p>In the next step, the words contained in each line are computed. This is achieved by using the histogram of the horizontal projection of the binary form of each line, as shown in Figure 8.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image013.png" alt="Binary line and its histogram">
+                <p class="caption">Figure 8. The binary form of a line (top) and the histogram of its horizontal projection (bottom).</p>
+            </div>
+
+            <p>Similarly, the local maxima define the characters, while the local minima characterize the gaps between characters. The problem thus becomes identifying which local minima define word boundaries. To achieve this, the transcription text is used. Let the text contain <span class="math">k</span> characters and the line length be <span class="math">μ</span>; then we expect the local maxima to be approximately at intervals of <span class="math">μ/k</span>. We also know the number of characters (and by extension the number of local maxima) contained in each word. Based on this information, the local minima that define the gaps between words are computed.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image016.png" alt="Estimation of local minima">
+                <p class="caption">Figure 9. The result of estimating the local minima that define word changes.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Managing and Correcting Bounding Boxes</h2>
+
+            <p>Next comes the last stage, which concerns recognition of the text by words, as shown below.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image017.png" alt="Text recognition">
+                <p class="caption">Text recognition process</p>
+            </div>
+
+            <p>As with every step, here too we must confirm these gaps, as shown below.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image018.png" alt="Confirming gaps">
+            </div>
+
+            <p>By confirming the gaps, we arrive at the final stage, which concerns recognition of the text by words, as shown below.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image019.png" alt="Word-level recognition">
+            </div>
+
+            <p>At this stage, we must perform a final check across the words. Some typical corrections include merging two words into a single bounding box, missing detection of some words, and adjusting the size of bounding boxes if one "falls" into another. Illustrations for each of the above cases follow.</p>
+
+            <div class="feature-box">
+                <h4>Merging words</h4>
+                <p class="no-indent">In the above case, the application has merged two words into one. Before exporting the final PAGE.xml, such cases must be corrected.</p>
+            </div>
+
+            <div class="feature-box">
+                <h4>Missing detection of some words</h4>
+                <p class="no-indent">To fix this, we can shrink the frame to the size of the single word and, using the toolbar icon, add another bounding box and place it over the second word to define it as well.</p>
+            </div>
+        </section>
+
+        <section class="xml-section">
+            <h2>PAGE.xml files</h2>
+            
+            <h3>Exporting PAGE.xml</h3>
+            <p class="no-indent">There are two options for exporting PAGE.xml files:</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image039.png" alt="Per-page export">
+                <p class="caption">Figure 41. Export PAGE.xml for each page separately</p>
+            </div>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image040.png" alt="Export entire collection">
+                <p class="caption">Figure 42. Export PAGE.xml for the entire collection</p>
+            </div>
+
+            <h3>Structure of PAGE.xml files</h3>
+            <p>For every image initially imported into the application, there should be a corresponding PAGE.xml file. In our case (Eparch), we have 120 pages of text and therefore 120 PAGE.xml files.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image041.png" alt="PAGE.xml structure">
+                <p class="caption">Figure 43. The structure of PAGE.xml files</p>
+            </div>
+
+            <p>They contain information (coordinates / text content) for every bounding box created during recognition and transcription. The data are grouped in a root class, which constitutes the initial/overall bounding box that contains all the text of the page. It is further subdivided into smaller classes describing the dimensions of the line bounding boxes for each page.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image042.png" alt="PAGE.xml details">
+                <p class="caption">Figure 44. Detailed PAGE.xml structure</p>
+            </div>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image043.png" alt="Final structure">
+                <p class="caption">Figure 45. Final PAGE.xml file structure</p>
+            </div>
+
+            <p>Finally, each line is further subdivided into the bounding boxes of the words that compose it, along with the corresponding coordinate information and the text they contain.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image044.png" alt="Word bounding boxes">
+                <p class="caption">Figure 46. Word bounding boxes in PAGE.xml</p>
+            </div>
+        </section>
+
+        <section class="footnotes">
+            <h3>References</h3>
+            <div class="footnote">
+                <span id="ref1"><strong>[1]</strong></span> G. Nagy and S. Seth, "Hierarchical representation of optically scanned documents," International conference on Pattern Recognition, 1984
+            </div>
+            <div class="footnote">
+                <span id="ref2"><strong>[2]</strong></span> B. Gatos, I. Pratikakis, S. Perantonis, Adaptive degraded document image binarization, Pattern Recognition 39 (2006) 317–327.
+            </div>
+        </section>
+    </main>
+</body>
+</html>

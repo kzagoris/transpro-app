@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transpro Toolkit για Ground Truth Images</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        h2 {
+            color: #34495e;
+            font-size: 1.4rem;
+            margin: 2rem 0 1rem 0;
+            font-weight: 600;
+        }
+
+        h3 {
+            color: #34495e;
+            font-size: 1.2rem;
+            margin: 1.5rem 0 0.8rem 0;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        h4 {
+            color: #2c3e50;
+            font-size: 1.1rem;
+            margin: 1.2rem 0 0.6rem 0;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            text-align: justify;
+            text-indent: 1.5em;
+        }
+
+        .intro p, .no-indent p {
+            text-indent: 0;
+        }
+
+        .figure {
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .figure img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .caption {
+            font-style: italic;
+            color: #666;
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+            text-align: center;
+            text-indent: 0;
+            font-weight: 500;
+        }
+
+        .stages-list {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+        }
+
+        .stages-list li {
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+        }
+
+        .inline-image {
+            vertical-align: middle;
+            margin: 0 2px;
+            max-height: 20px;
+        }
+
+        .side-by-side {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .side-by-side img {
+            max-width: 48%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .math {
+            font-style: italic;
+            color: #2c3e50;
+        }
+
+        .footnotes {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #ddd;
+            font-size: 0.9rem;
+        }
+
+        .footnotes h3 {
+            margin-bottom: 1rem;
+        }
+
+        .footnote {
+            margin-bottom: 1rem;
+            text-indent: 0;
+        }
+
+        .xml-section {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-left: 4px solid #3498db;
+            border-radius: 4px;
+        }
+
+        .xml-section h3 {
+            color: #2980b9;
+            margin-top: 0;
+        }
+
+        .feature-box {
+            background-color: #ecf0f1;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+            border-left: 3px solid #e74c3c;
+        }
+
+        .algorithm-box {
+            background-color: #f4f4f4;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        .highlight {
+            background-color: #fff3cd;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .side-by-side {
+                flex-direction: column;
+            }
+
+            .side-by-side img {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Transpro Toolkit for Ground Truth Images</h1>
+        </header>
+
+        <section class="intro">
+            <p>Για τις ανάγκες της μεταγραφής του βυζαντινού κειμένου του Επάρχου δημιουργήθηκε μια εφαρμογή η οποία μας βοηθά να συσχετίσουμε το κείμενου του χειρόγραφου με το κείμενο μεταγραφής. Το εργαλείο <strong><em>Transpro</em></strong> μπορεί και εντοπίζει το κείμενο σε επίπεδο σελίδας, γραμμής αλλά και λέξης, με την δυνατότητα εξαγωγής ενός αρχείου PAGE.xml από το οποίο λαμβάνουμε όλες τις πληροφορίες που μας ενδιαφέρουν για περαιτέρω επεξεργασία. Παρακάτω θα αναλυθεί αναλυτικά η μορφή του συγκεκριμένου αρχείου.</p>
+        </section>
+
+        <section>
+            <h2><em>Transpro</em>: η εφαρμογή</h2>
+            <p>Στην συγκεκριμένη ενότητα θα περιγραφεί αναλυτικά η εφαρμογή και πως αυτή χρησιμοποιώντας τέσσερις διαφορετικές μεθοδολογίες μπορεί να μεταγράψει το βυζαντινό κείμενο του Επάρχου.</p>
+
+            <p>Στην Εικόνα 1 παρουσιάζεται το αρχικό πλαίσιο του εργαλείου.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image001.png" alt="Αρχική εμφάνιση του εργαλείου">
+                <p class="caption">Εικόνα 1. Αρχική Εμφάνιση του Εργαλείου</p>
+            </div>
+
+            <p>Ο χρήστης έχει την δυνατότητα να φορτώσει τις εικόνες προς δημιουργία ground-truth των εικόνων μέσω του εικονιδίου <img src="Transpro_gr_files/image002.png" alt="εικονίδιο φόρτωσης" class="inline-image"> όπως παρουσιάζεται στην Εικόνα 2.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image003.png" alt="Φόρτωση εικόνων">
+                <p class="caption">Εικόνα 2. Φόρτωση της βάσης εικόνων προς δημιουργία ground truth.</p>
+            </div>
+
+            <p>Μέσα στον φάκελο των δεδομένων περιλαμβάνονται οι εικόνες-έγγραφα καθώς επίσης και αντίστοιχα αρχεία που χρησιμοποιεί το πρόγραμμα στα οποία περιέχονται πληροφορίες για την κατάτμηση και μεταγραφή της.</p>
+
+            <p>Στην Εικόνα 3 παρουσιάζεται ο αρχική κατάσταση της διαδικασίας. Σκοπός της εφαρμογής είναι να συσχετίσει τις λέξεις από τα δεξιά, με την πρωτότυπη εικόνα, βάζοντας τες σε ξεχωριστά bounding boxes. Το τελικό αποτέλεσμα μιας πετυχημένης μεταγραφής κειμένου θα πρέπει να έχει τη μορφή που παρουσιάζεται στην Εικόνα 4.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image004.png" alt="Αρχικό στάδιο διαδικασίας">
+                <p class="caption">Εικόνα 3. Το αρχικό στάδιο της διαδικασίας κατάτμησης. Στα αριστερά, η πρωτότυπη εικόνα με το κείμενο και στα δεξιά το κείμενο της μεταγραφής.</p>
+            </div>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image005.png" alt="Τελική επιτυχής μεταγραφή">
+                <p class="caption">Εικόνα 4. Τελική επιτυχής μεταγραφή του κειμένου</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Τεχνική Περιγραφή</h2>
+            <p>Το πρόγραμμα για να επιτύχει αυτόν τον στόχο αρχικά εντοπίζει τις συντεταγμένες των λέξεων στην εικόνα-έγγραφο σε την μορφή ορθογωνίου (όπως φαίνεται στην Εικόνα 4) χρησιμοποιώντας μία καινοτόμα παραμετροποίηση του γνωστού Χ-Υ Cut αλγόριθμου<sup><a href="#ref1">1</a></sup> που ονομάζεται <span class="highlight">Staged XY-Cut</span>. Τέλος, όταν εντοπιστούν τα ορθογώνια των λέξεων χρησιμοποιείται ένας καινοτόμος αλγόριθμος ταιριάσματος των κατατετμημένων λέξεων με αυτού του μεταγραφόμενου κειμένου.</p>
+
+            <p>Η Staged XY-Cut στηρίζεται στην εισαγωγή πληροφορίας (feedback) σε διάφορα στάδια της μεθόδου, όχι μόνο από τον χρήστη αλλά επίσης, και από το απλό διαθέσιμο κείμενο, με σκοπό την βελτιστοποίηση της επιτυχίας του τελικού αποτελέσματος.</p>
+
+            <p>Είναι εμπνευσμένη στην παρατήρηση ότι ο χρόνος που απαιτείται για την παραγωγή ενός πλήρους επιτυχούς κατατετμημένου εγγράφου από τον χρήστη είναι μικρότερος από την αυτόματη εφαρμογή της X-Y Cut μεθόδου και την μετέπειτα διόρθωση του αποτελέσματος από τον χρήστη.</p>
+
+            <h3>Στάδια της Staged XY-Cut</h3>
+            <p class="no-indent">Αναλυτικά η Staged XY-Cut αποτελείται από τρία διαφορετικά στάδια:</p>
+
+            <ol class="stages-list">
+                <li><strong>Region Detection</strong> (Εντοπισμός Πλαισίου)</li>
+                <li><strong>Lines Detection</strong> (Εντοπισμός Γραμμών)</li>
+                <li><strong>Words Detection</strong> (Εντοπισμός Λέξεων)</li>
+            </ol>
+
+            <p class="no-indent">Ακολουθεί η αναλυτική περιγραφή των κάθε σταδίου της μεθόδου.</p>
+
+            <h3><em>Region Detection (Εντοπισμός Πλαισίου)</em></h3>
+            <p>Στο πρώτο στάδιο ο χρήστης επιβεβαιώνει το κυρίως πλαίσιο που περικλείει όλο το κείμενο της σελίδας όπως παρουσιάζεται στην Εικόνα 5.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image006.png" alt="Ορισμός πλαισίου κειμένου">
+                <p class="caption">Εικόνα 5. Ορισμούς του πλαισίου κειμένου (Region) από τον χρήστη.</p>
+            </div>
+
+            <p>Αρχικά υπολογίζεται δυναμικά το πλαίσιο του κειμένου χρησιμοποιώντας την δυαδική μορφή της εικόνας εγγράφου μέσου του δυαδικού αλγόριθμου<sup><a href="#ref2">2</a></sup> και εφαρμόζοντας σε αυτήν ένα connecting component filtering ώστε να εντοπιστεί το προσκήνιο του εγγράφου. Το προσκήνιο του εγγράφου αντιστοιχεί στο κείμενο που περιέχει. Το αποτέλεσμα της παραπάνω διεργασίας προτείνεται στον χρήστη, οποίος έχει την δυνατότητα της διόρθωσης του αποτελέσματος.</p>
+
+            <h3><em>Lines Detection (Εντοπισμός γραμμών)</em></h3>
+            <p>Εφόσον ο χρήστης επιβεβαιώσει το προηγούμενο βήμα, τότε υπολογίζονται σε αυτό οι γραμμές που περιέχονται. Αυτό επιτυγχάνεται με την χρήση του ιστογράμμου (histogram) της κατακόρυφης προβολής της δυαδικής εικόνας του κειμένου που περιέχεται μέσα στο πλαίσιο, όπως παρουσιάζεται στην Εικόνα 6.</p>
+
+            <div class="side-by-side">
+                <img src="Transpro_gr_files/image007.png" alt="Δυαδική μορφή κειμένου">
+                <img src="Transpro_gr_files/image008.png" alt="Κατακόρυφη προβολή">
+            </div>
+            <p class="caption">Εικόνα 6. Η δυαδική μορφή του κειμένου στο πλαίσιο που επέλεξε ο χρήστης (αριστερά) και η κατακόρυφη προβολή του (δεξιά).</p>
+
+            <p>Όπως φαίνεται καθαρά στην Εικόνα 6, οι τοπικές κορυφές του ιστογράμμου ανταποκρίνονται στις γραμμές του κειμένου. Για να χωριστούν με επιτυχή τρόπο οι γραμμές, χρησιμοποιούνται τα στατιστικά στοιχεία από το μεταγραμμένο κείμενο που έχει δοθεί. Εάν το κείμενο περιέχει <span class="math">λ</span> γραμμές κείμενο, τότε αναζητούνται οι <span class="math">λ-1</span> τοπικές κορυφές του ιστογράμμου που είναι <span class="math">P<sub>height</sub></span>, τότε περιμένουμε ότι τα τοπικά μέγιστα θα βρίσκονται σε διαστήματα <span class="math">P<sub>height</sub>/λ</span>. Όταν εντοπιστούν τα τοπικά μέγιστα για να υπολογιστούν τα ορθογώνια των γραμμών εντοπίζουμε τα τοπικά ελάχιστα μεταξύ δύων τοπικών μεγίστων. Τελικώς, το αποτέλεσμα παρουσιάζεται στον χρήστη (Εικόνα 7) όπου υπάρχει δυνατότητα της διόρθωσης αστοχιών.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image012.png" alt="Αποτέλεσμα εντοπισμού γραμμών">
+                <p class="caption">Εικόνα 7. Το αποτέλεσμα του εντοπισμού των γραμμών παρουσιάζεται στον χρήστη για διόρθωση</p>
+            </div>
+
+            <h3><em>Words Detection (Εντοπισμός Λέξεων)</em></h3>
+            <p>Στο επόμενο βήμα υπολογίζονται πλέον οι λέξεις που περιέχονται σε κάθε γραμμή. Αυτό επιτυγχάνεται χρησιμοποιώντας το ιστόγραμμα της οριζόντιας προβολής της δυαδικής μορφής κάθε γραμμής όπως φαίνεται στην Εικόνα 8.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image013.png" alt="Δυαδική μορφή γραμμής και ιστόγραμμα">
+                <p class="caption">Εικόνα 8. Η δυαδική μορφή μίας γραμμής (πάνω) και το ιστόγραμμα της οριζόντιας προβολής (κάτω).</p>
+            </div>
+
+            <p>Αντίστοιχα, τα τοπικά μέγιστα ορίζουν τους χαρακτήρες ενώ τα τοπικά ελάχιστα χαρακτηρίζουν το κενό μεταξύ των χαρακτήρων. Το πρόβλημα μετασχηματίζεται πλέον στον εντοπισμό ποιων τοπικών ελαχίστων καθορίζουν τον διαχωρισμό των λέξεων. Για την επίτευξη αυτού των στόχου χρησιμοποιείται το μεταγραφόμενο κείμενο. Έστω το κείμενο περιέχει κ χαρακτήρες και το μήκος της γραμμής είναι <span class="math">μ</span>, τότε περιμένουμε ότι τα τοπικά μέγιστα θα βρίσκονται περίπου σε διαστήματα <span class="math">μ/κ</span>. Επίσης, υπάρχει η πληροφορία του αριθμού των χαρακτήρων (και κατά επέκταση των τοπικών μεγίστων που περιέχονται σε κάθε λέξη). Με βάση αυτές τις πληροφορίες υπολογίζονται τα τοπικά ελάχιστα που ορίζουν τις αποστάσεις μεταξύ των λέξεων.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image016.png" alt="Εκτίμηση τοπικών ελαχίστων">
+                <p class="caption">Εικόνα 9. Το αποτέλεσμα της εκτίμησης των τοπικών ελαχίστων που ορίζουν την αλλαγή της λέξης.</p>
+            </div>
+        </section>
+
+        <section>
+            <h2>Διαχείριση και Διόρθωση Bounding Boxes</h2>
+
+            <p>Στη συνέχεια του τελευταίου σταδίου, το οποίο αφορά την αναγνώριση του κειμένου κατά λέξεις όπως φαίνεται παρακάτω.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image017.png" alt="Αναγνώριση κειμένου">
+                <p class="caption">Διαδικασία αναγνώρισης κειμένου</p>
+            </div>
+
+            <p>Δ) Όπως σε κάθε βήμα έτσι και εδώ θα πρέπει να επιβεβαιώσουμε τα κενά αυτά όπως φαίνεται παρακάτω.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image018.png" alt="Επιβεβαίωση κενών">
+            </div>
+
+            <p>Επιβεβαιώνοντας τα κενά καταλήγουμε στο τελευταίο στάδιο, το οποίο αφορά την αναγνώριση του κειμένου κατά λέξεις όπως φαίνεται παρακάτω.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image019.png" alt="Αναγνώριση κατά λέξεις">
+            </div>
+
+            <p>Σε αυτό το στάδιο θα πρέπει να κάνουμε ένα τελικό έλεγχο μεταξύ των λέξεων. Διακρίνονται ορισμένες περιπτώσεις διόρθωσης όπως, η συνένωση δυο λέξεων σε ένα bounding box, ο μη εντοπισμός κάποια λέξεις, η διόρθωση του μεγέθους των bounding boxes εάν «πέφτει» το ένα μέσα στο άλλο. Για κάθε μια από τις παραπάνω περιπτώσεις υπάρχουν οι σχετικές απεικονίσεις παρακάτω.</p>
+
+            <div class="feature-box">
+                <h4>Συνένωση λέξεων:</h4>
+                <p class="no-indent">Στην παραπάνω περίπτωση η εφαρμογή έχει ενώσει τις δυο λέξεις σε μια. Πριν εξάγουμε το τελικό PAGE.xml θα πρέπει τέτοιες περιπτώσεις να διορθώνονται.</p>
+            </div>
+
+            <div class="feature-box">
+                <h4>Μη εντοπισμός κάποια λέξεις</h4>
+                <p class="no-indent">Για αυτό μπορούμε να μικρύνουμε το πλαίσιο στο μέγεθος της μιας λέξεις με τη βοήθεια του εικονιδίου από την γραμμή εργαλείων μπορούμε να προσθέσουμε ένα ακόμα bounding box και να το τοποθετήσουμε πάνω στην δεύτερη λέξη ορίζοντας την πλέον και αυτή.</p>
+            </div>
+        </section>
+
+        <section class="xml-section">
+            <h2>Τα αρχεία PAGE.xml</h2>
+            
+            <h3>Εξαγωγή PAGE.xml</h3>
+            <p class="no-indent">Για την εξαγωγή των PAGE.xml υπάρχουν δύο επιλογές:</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image039.png" alt="Εξαγωγή ανά φύλλο">
+                <p class="caption">Εικόνα 41. Για εξαγωγή PAGE.xml κάθε φύλλου ξεχωριστά</p>
+            </div>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image040.png" alt="Εξαγωγή συλλογής">
+                <p class="caption">Εικόνα 42. Για εξαγωγή PAGE.xml ολόκληρης της συλλογής</p>
+            </div>
+
+            <h3>Δομή των αρχείων PAGE.xml</h3>
+            <p>Για κάθε εικόνα που αρχικά εισήχθη στην εφαρμογή θα πρέπει να υπάρχει ένα αντίστοιχο αρχείο PAGE.xml. Για την περίπτωση μας (Έπαρχος) έχουμε 120 σελίδες κειμένου άρα και 120 αρχεία PAGE.xml.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image041.png" alt="Δομή PAGE.xml">
+                <p class="caption">Εικόνα 43. Η δομή των αρχείων PAGE.xml</p>
+            </div>
+
+            <p>Περιέχει πληροφορίες (συντεταγμένες / περιεχόμενο κειμένου) για κάθε bounding box που δημιουργήθηκε κατά την διάρκεια της αναγνώρισης και μεταγραφή. Τα δεδομένα είναι ομαδοποιημένα σε αρχική κλάση η οποία αποτελεί το αρχικό/συνολικό bounding box που περιέχει όλο το κείμενο της σελίδας. Περαιτέρω υποδιαιρείται σε μικρότερες κλάσεις για τις διαστάσεις των bounding boxes γραμμών για κάθε σελίδα.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image042.png" alt="Λεπτομέρειες PAGE.xml">
+                <p class="caption">Εικόνα 44. Λεπτομερής δομή PAGE.xml</p>
+            </div>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image043.png" alt="Τελική δομή">
+                <p class="caption">Εικόνα 45. Τελική δομή αρχείου PAGE.xml</p>
+            </div>
+
+            <p>Τέλος, κάθε γραμμή υποδιαιρείται περαιτέρω στα bounding boxes των λέξεων που την αποτελούν, με τις αντίστοιχες πληροφορίες συντεταγμένων και κείμενο που περιέχουν.</p>
+
+            <div class="figure">
+                <img src="Transpro_gr_files/image044.png" alt="Bounding boxes λέξεων">
+                <p class="caption">Εικόνα 46. Bounding boxes λέξεων στο PAGE.xml</p>
+            </div>
+        </section>
+
+        <section class="footnotes">
+            <h3>Αναφορές</h3>
+            <div class="footnote">
+                <span id="ref1"><strong>[1]</strong></span> G. Nagy and S. Seth, "Hierarchical representation of optically scanned documents," International conference on Pattern Recognition, 1984
+            </div>
+            <div class="footnote">
+                <span id="ref2"><strong>[2]</strong></span> B. Gatos, I. Pratikakis, S. Perantonis, Adaptive degraded document image binarization, Pattern Recognition 39 (2006) 317–327.
+            </div>
+        </section>
+    </main>
+</body>
+</html>

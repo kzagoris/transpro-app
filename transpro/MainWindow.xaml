@@ -1,0 +1,551 @@
+﻿<metro:MetroWindow x:Class="Transpro.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Transpro"
+        xmlns:models="clr-namespace:Transpro.Models"
+        xmlns:metro="http://metro.mahapps.com/winfx/xaml/controls"
+                   xmlns:material="http://materialdesigninxaml.net/winfx/xaml/themes"
+                   xmlns:toolkit="http://schemas.xceed.com/wpf/xaml/toolkit"
+        mc:Ignorable="d"
+        Title="Transpro" Height="450" Width="800"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        Background="{DynamicResource MaterialDesignPaper}"
+        TextElement.FontWeight="Regular"
+        TextElement.FontSize="13"
+                   TextOptions.TextFormattingMode="Ideal"
+                   WindowState="Maximized"
+     TextOptions.TextRenderingMode="Auto"
+                       KeyDown="MetroWindow_KeyDown"
+       FontFamily="{DynamicResource MaterialDesignFont}"
+                       
+                   GlowBrush="{DynamicResource AccentColorBrush}" >
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/DesignerItem.xaml"/>
+                <!--<ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.AnimatedSingleRowTabControl.xaml" />-->
+            </ResourceDictionary.MergedDictionaries>
+            <!--<DataTemplate DataType="{x:Type models:WordInfo}">
+                <ContentControl Selector.IsSelected="True" Width="{Binding Rect.Width, Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" 
+                                Height="{Binding Rect.Height, Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}"
+                       Style="{StaticResource DesignerItemStyle}">
+                    <Rectangle Stroke="BlueViolet"   IsHitTestVisible="False"/>
+                </ContentControl>
+            </DataTemplate>-->
+            <local:SliderConverter x:Key="SliderConverter" />
+            <local:VisibilityConverter x:Key="VisibilityConverter" />
+            <local:VisibilityOnSegmentationSelectionConverter x:Key="VisibilityOnSegmentationSelectionConverter" />
+
+
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition Height="auto" />
+            <RowDefinition />
+            <RowDefinition Height="auto" />
+        </Grid.RowDefinitions>
+        <Menu Grid.Row="0" IsMainMenu="True">
+            <MenuItem     Header="Collection">
+                <MenuItem      Header="Export">
+                    <MenuItem.Icon> <material:PackIcon  Kind="Export" />  </MenuItem.Icon>
+                    <MenuItem Header="PAGE Format" Click="ExtractSolutionToPageFormatMenu_Click">
+                        <MenuItem.Icon>
+                            <material:PackIcon  Kind="FileExport" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </MenuItem>
+                <Separator />
+                <MenuItem Header="Quit" InputGestureText="Ctrl+Q" Click="QuitAppMenu_Click">
+                    <MenuItem.Icon>
+                        <material:PackIcon Kind="ExitToApp" />
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+        
+        </Menu>
+        <ToolBarTray Grid.Column="0" Grid.Row="1">
+            <ToolBar
+    Style="{DynamicResource MaterialDesignToolBar}"
+    ClipToBounds="true">
+                <Button x:Name="SaveStateButton" ToolTip="Save" Click="SaveStateButton_Click">
+                    <material:PackIcon Kind="ContentSaveAll" />
+                </Button>
+                <Separator />
+                <Button ToolTip="Select Database" x:Name="LoadDatabase" Click="LoadDatabase_Click">
+                    <material:PackIcon Kind="FolderAdd" />
+                </Button>
+                <Button x:Name="PreviousDocumentButton" ToolTip="Load Previous Document" Click="PreviousDocumentButton_Click">
+                    <material:PackIcon Kind="ArrowLeft" />
+                </Button>
+                <Button x:Name="ReloadDocumentButton" ToolTip="Reload" Click="ReloadDocumentButton_Click">
+                    <material:PackIcon Kind="Refresh" />
+                </Button>
+                <ComboBox
+                    SelectedItem="{Binding SelectedDatabaseFile, Mode=TwoWay, NotifyOnSourceUpdated=True, NotifyOnTargetUpdated=True}"
+    material:HintAssist.Hint="Select Document"
+  MinWidth="72"
+  Margin="16 0 0 0"
+  ItemsSource="{Binding DatabaseFiles}"
+  Style="{StaticResource MaterialDesignFloatingHintComboBox}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding FileName}"></TextBlock>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                    <ComboBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <VirtualizingStackPanel />
+                        </ItemsPanelTemplate>
+                    </ComboBox.ItemsPanel>
+                </ComboBox>
+                <Button x:Name="NextDocumentButton" ToolTip="Load Next Document" Click="NextDocumentButton_Click">
+                    <material:PackIcon Kind="ArrowRight" />
+                </Button>
+                <Separator />
+                <Button Click="AddRectButton_Click"
+                    ToolTip="Add a Word Rect">
+                    <material:PackIcon Kind="AddBox" />
+                </Button>
+                <ToggleButton 
+                    x:Name="LockWordToggle"
+                     Style="{StaticResource MaterialDesignFlatToggleButton}"
+                    ToolTip="Finalize Words">
+                    <material:PackIcon Kind="GestureTapHold" />
+                </ToggleButton>
+                <Button x:Name="MergeWordButton" ToolTip="Merge Words" Click="MergeWordButton_Click">
+                    <material:PackIcon Kind="TableMergeCells" />
+                </Button>
+                <Button x:Name="DeleteWordButton" ToolTip="Delete Word" Click="DeleteWordButton_Click">
+                    <material:PackIcon Kind="DeleteOutline" />
+                </Button>
+                <Separator />
+                <Button ToolTip="Match Text" x:Name="MatchTextButton" Click="MatchTextButton_Click">
+                    <material:PackIcon Kind="TranscribeClose" />
+                </Button>
+                <Separator />
+                <ComboBox
+                    SelectedItem="{Binding SelectedSegmentation, Mode=TwoWay, NotifyOnSourceUpdated=True, NotifyOnTargetUpdated=True}"
+    material:HintAssist.Hint="Select Segmentation Method:"
+  MinWidth="72"
+  Margin="16 0 0 0"
+  ItemsSource="{Binding SegmentationInfosList}"
+  Style="{StaticResource MaterialDesignFloatingHintComboBox}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Name}"></TextBlock>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                    <ComboBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <VirtualizingStackPanel />
+                        </ItemsPanelTemplate>
+                    </ComboBox.ItemsPanel>
+                </ComboBox>
+                <Button ToolTip="Detect Words" x:Name="SegmentationButton" Click="SegmentationButton_Click">
+                    <material:PackIcon Kind="SignText" />
+                </Button>
+                <material:PopupBox  StaysOpen="True" PlacementMode="BottomAndAlignCentres" Visibility="{Binding SelectedSegmentation,
+                                    NotifyOnTargetUpdated=True,
+                                    Converter={StaticResource VisibilityOnSegmentationSelectionConverter},
+                                    ConverterParameter=pla_options}" >
+                    <material:PopupBox.ToggleContent>
+                        <Label VerticalAlignment="Center" Content="Page Layout Options" />
+                    </material:PopupBox.ToggleContent>
+                    <StackPanel Width="300" Margin="10 0 0 20" Orientation="Vertical">
+                        <StackPanel  Margin="0 20 0 0" Orientation="Horizontal" 
+                                    Visibility="{Binding SelectedSegmentation,
+                                    NotifyOnTargetUpdated=True,
+                                    Converter={StaticResource VisibilityOnSegmentationSelectionConverter},
+                                    ConverterParameter=arlsa_a}">
+                            <TextBlock Width="80" VerticalAlignment="Bottom" Text="ARLSA A:"></TextBlock>
+                            <Slider
+                              Minimum="0.05"
+                                TickFrequency="0.05"
+                              Maximum="1.5"
+                              Value="{Binding SelectedSegmentationOptions.ARLSA_a,Mode=TwoWay, NotifyOnSourceUpdated=True, NotifyOnTargetUpdated=True}" 
+                               Width="200" ValueChanged="SliderPLAValueChange"/>
+                        </StackPanel>
+                        <StackPanel Margin="0 30 0 0" Orientation="Horizontal"
+                                    Visibility="{Binding SelectedSegmentation,
+                                    NotifyOnTargetUpdated=True,
+                                    Converter={StaticResource VisibilityOnSegmentationSelectionConverter},
+                                    ConverterParameter=arlsa_c}">
+                            <TextBlock Width="80" VerticalAlignment="Bottom" Text="ARLSA C:"></TextBlock>
+                            <Slider 
+                              Minimum="0.05"
+                                TickFrequency="0.05"
+                              Maximum="1.5"
+                              Value="{Binding SelectedSegmentationOptions.ARLSA_c,Mode=TwoWay, NotifyOnSourceUpdated=True, NotifyOnTargetUpdated=True}" 
+                               Width="200"   ValueChanged="SliderPLAValueChange"/>
+                        </StackPanel>
+                        <StackPanel  Margin="0 30 0 0" Orientation="Horizontal"  Visibility="{Binding SelectedSegmentation,
+                                    NotifyOnTargetUpdated=True,
+                                    Converter={StaticResource VisibilityOnSegmentationSelectionConverter},
+                                    ConverterParameter=arlsa_th}">
+                            <TextBlock Width="80" VerticalAlignment="Bottom" Text="ARLSA Th: "></TextBlock>
+                            <Slider 
+                              Minimum="0.1"
+                                TickFrequency="0.1"
+                              Maximum="10"
+                              Value="{Binding SelectedSegmentationOptions.ARLSA_Th,Mode=TwoWay, NotifyOnSourceUpdated=True, NotifyOnTargetUpdated=True}" 
+                              Width="200"  ValueChanged="SliderPLAValueChange"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal"  Visibility="{Binding SelectedSegmentation,
+                                    NotifyOnTargetUpdated=True,
+                                    Converter={StaticResource VisibilityOnSegmentationSelectionConverter},
+                                    ConverterParameter=iterations}">
+                            <TextBlock  Width="90" VerticalAlignment="Bottom" Text="Interations:"></TextBlock>
+                            <Slider 
+                              Minimum="1"
+                                TickFrequency="1"
+                              Maximum="10"
+                              Style="{StaticResource MaterialDesignDiscreteSlider}"
+                              Value="{Binding SelectedSegmentationOptions.Iterations,Mode=TwoWay, NotifyOnSourceUpdated=True, NotifyOnTargetUpdated=True}" 
+                              Width="200"  ValueChanged="SliderPLAValueChange"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal"  Visibility="{Binding SelectedSegmentation,
+                                    NotifyOnTargetUpdated=True,
+                                    Converter={StaticResource VisibilityOnSegmentationSelectionConverter},
+                                    ConverterParameter=kernelsizex}">
+                            <TextBlock  Width="90" VerticalAlignment="Bottom" Text="Kernel Size X:"></TextBlock>
+                            <Slider 
+                              Minimum="1"
+                              Maximum="11"
+                                     TickFrequency="2"
+                              Style="{StaticResource MaterialDesignDiscreteSlider}"
+                              Value="{Binding SelectedSegmentationOptions.KernelSizeX,Mode=TwoWay, NotifyOnSourceUpdated=True, NotifyOnTargetUpdated=True}" 
+                              Width="200" ValueChanged="SliderPLAValueChange" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal"  Visibility="{Binding SelectedSegmentation,
+                                    NotifyOnTargetUpdated=True,
+                                    Converter={StaticResource VisibilityOnSegmentationSelectionConverter},
+                                    ConverterParameter=kernelsizey}">
+                            <TextBlock  Width="90" VerticalAlignment="Bottom" Text="Kernel Size Y:"></TextBlock>
+                            <Slider x:Name="KernelSizeY"
+                              Minimum="1"
+                              Maximum="11"
+                                     TickFrequency="2"
+                              Style="{StaticResource MaterialDesignDiscreteSlider}"
+                              Value="{Binding SelectedSegmentationOptions.KernelSizeY,Mode=TwoWay, NotifyOnSourceUpdated=True, NotifyOnTargetUpdated=True}" 
+                              Width="200" ValueChanged="SliderPLAValueChange" />
+                        </StackPanel>
+                        <StackPanel Margin="0 30 0 0" Orientation="Horizontal"   Visibility="{Binding SelectedSegmentation,
+                                    NotifyOnTargetUpdated=True,
+                                    Converter={StaticResource VisibilityOnSegmentationSelectionConverter},
+                                    ConverterParameter=overlapping}">
+                            <TextBlock  Width="90" VerticalAlignment="Bottom" Text="Overlapping:"></TextBlock>
+                            <Slider x:Name="Overlapping"
+                              Minimum="0"
+                              Maximum="1"
+                                     TickFrequency="0.05"
+                              Value="{Binding SelectedSegmentationOptions.Overlapping,Mode=TwoWay, NotifyOnSourceUpdated=True, NotifyOnTargetUpdated=True}" 
+                              Width="200" ValueChanged="SliderPLAValueChange" />
+                        </StackPanel>
+                    </StackPanel>
+                </material:PopupBox>
+                <material:PopupBox StaysOpen="True" PlacementMode="BottomAndAlignCentres">
+                    <material:PopupBox.ToggleContent>
+                        <Label VerticalAlignment="Center" Content="Filtering" />
+                    </material:PopupBox.ToggleContent>
+                    <StackPanel Margin="10 0 0 20">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock VerticalAlignment="Bottom" Text="Width:"></TextBlock>
+                            <Slider x:Name="FilteringWidth"
+                              Minimum="1"
+                                TickFrequency="1"
+                              Maximum="50"
+                              Style="{StaticResource MaterialDesignDiscreteSlider}"
+                             Value="{Binding SelectedSegmentationOptions.FilteringWidth,Mode=TwoWay, NotifyOnSourceUpdated=True, NotifyOnTargetUpdated=True}" 
+                              Width="200"  ValueChanged="SliderPLAValueChange"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock VerticalAlignment="Bottom" Text="Height:"></TextBlock>
+                            <Slider x:Name="FilteringHeight"
+                              Minimum="1"
+                                TickFrequency="1"
+                              Maximum="50"
+                              Style="{StaticResource MaterialDesignDiscreteSlider}"
+                             Value="{Binding SelectedSegmentationOptions.FilteringHeight,Mode=TwoWay, NotifyOnSourceUpdated=True, NotifyOnTargetUpdated=True}" 
+                              Width="200"  ValueChanged="SliderPLAValueChange"/>
+                        </StackPanel>
+                    </StackPanel>
+                </material:PopupBox>
+                <Separator/>
+
+                <Label VerticalAlignment="Center" Content="Binary Image:" />
+                <ToggleButton x:Name="ShowBinaryImageToggleButton" ToolTip="Show Binary Image" 
+                              Checked="ShowBinaryImageToggleButton_IsCheckedChange"
+                              Unchecked="ShowBinaryImageToggleButton_IsCheckedChange"></ToggleButton>
+                <Separator />
+                <Label VerticalAlignment="Center" Content="Text Overlay:" />
+                <ToggleButton x:Name="TextOverlayToggleButton" ToolTip="Show Word Text Overlays">
+
+                </ToggleButton>
+                <Label VerticalAlignment="Center" Content="Guided Resize:" />
+                <ToggleButton IsChecked="{Binding GuidedResize,Mode=TwoWay,NotifyOnSourceUpdated=True, NotifyOnTargetUpdated=True}"  x:Name="GuidedResize" ToolTip="Easy Resize to the Words"></ToggleButton>
+                <Separator />
+                <Button ToolTip="Extract To Page Format" Click="FilePAGEExportButton_Click">
+                    <material:PackIcon Kind="FolderDownload" />
+                </Button>
+          
+            </ToolBar>
+        </ToolBarTray>
+
+        <Grid Grid.Column="0" Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+
+            <ScrollViewer Grid.Column="0" Grid.Row="0" Name="myScrollViewer" HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Auto">
+                <Grid>
+                    <Canvas Name="canvasImage" ClipToBounds="True" Panel.ZIndex="4" Height="{Binding ElementName=ImageCentral,Path=Height}"
+                            Width="{Binding ElementName=ImageCentral,Path=Width}">
+                        <Canvas.LayoutTransform>
+                            <ScaleTransform CenterX="0" CenterY="0"
+                                            ScaleX="{Binding Path=Value, ElementName=ZoomSlider, Mode=Default,Converter={StaticResource SliderConverter}}"
+                                            ScaleY="{Binding Path=Value, ElementName=ZoomSlider, Mode=Default,Converter={StaticResource SliderConverter}}" />
+                        </Canvas.LayoutTransform>
+                    </Canvas>
+                    <StackPanel Margin="30 15" Panel.ZIndex="5" Orientation="Horizontal" VerticalAlignment="Bottom"  HorizontalAlignment="Right">
+                        <Button Margin="0 0 30 0"   Padding="40 0" 
+                            Click="CancelSegmentationButton_Click"
+                            Visibility="{Binding IsStagedSegmentation, Converter={StaticResource VisibilityConverter}}"
+    Style="{StaticResource MaterialDesignRaisedDarkButton}"
+    ToolTip="Cancel Staged XY-Cut Segmentation">
+                            CANCEL
+                        </Button>
+                        <Button   Padding="40 0" 
+                            Click="StagedSegmentationButton_Click"
+                            Visibility="{Binding IsStagedSegmentation, Converter={StaticResource VisibilityConverter}}"
+    Style="{StaticResource MaterialDesignRaisedDarkButton}"
+    ToolTip="Confirm Current Result and Move to Next Stage">
+                            CONFIRM
+                        </Button>
+                        
+                    </StackPanel>
+                    <ItemsControl Visibility="{Binding ElementName=TextOverlayToggleButton,Path=IsChecked,Converter={StaticResource VisibilityConverter}}" Margin="0" Width="{Binding ElementName=ImageCentral,Path=Width}" Height="{Binding ElementName=ImageCentral,Path=Height}" ClipToBounds="True" Panel.ZIndex="3" ItemsSource="{Binding WordInfos}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <Canvas IsItemsHost="True" Name="canvasImage3" ClipToBounds="True" Height="{Binding ElementName=ImageCentral,Path=Height}"
+                            Width="{Binding ElementName=ImageCentral,Path=Width}">
+                                    <Canvas.LayoutTransform>
+                                        <ScaleTransform CenterX="0" CenterY="0"
+                                            ScaleX="{Binding Path=Value, ElementName=ZoomSlider, Mode=Default,Converter={StaticResource SliderConverter}}"
+                                            ScaleY="{Binding Path=Value, ElementName=ZoomSlider, Mode=Default,Converter={StaticResource SliderConverter}}" />
+                                    </Canvas.LayoutTransform>
+                                </Canvas>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemContainerStyle>
+                            <Style TargetType="ContentPresenter">
+                                <Setter Property="Canvas.Left" Value="{Binding Rect.X,  Mode=OneWay}" />
+                                <Setter Property="Canvas.Top" Value="{Binding Rect.Y,  Mode=OneWay}"  />
+                            </Style>
+                        </ItemsControl.ItemContainerStyle>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Opacity="0.7" Background="AliceBlue" FontSize="16" Canvas.Left="0" Canvas.Top="-20" Text="{Binding Transcription.Text}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                  
+                    <Image VerticalAlignment="Top" HorizontalAlignment="Left" Name="ImageCentral" Stretch="None"
+                           MouseLeftButtonDown="Image1_MouseLeftButtonDown" MouseMove="ImageCentral_MouseMove"
+                           MouseUp="ImageCentral_MouseUp" Panel.ZIndex="1" MouseWheel="ImageCentral_MouseWheel">
+                        <Image.LayoutTransform>
+                            <ScaleTransform CenterX="0" CenterY="0"
+                                            ScaleX="{Binding Path=Value, ElementName=ZoomSlider, Mode=Default,Converter={StaticResource SliderConverter}}"
+                                            ScaleY="{Binding Path=Value, ElementName=ZoomSlider, Mode=Default,Converter={StaticResource SliderConverter}}" />
+                        </Image.LayoutTransform>
+                    </Image>
+                    <Image VerticalAlignment="Top" HorizontalAlignment="Left" Name="ImageCentral_old" Stretch="None"
+                           Width="{Binding ElementName=ImageCentral,Path=Width}"
+                           Height="{Binding ElementName=ImageCentral,Path=Height}">
+                        <Image.LayoutTransform>
+                            <ScaleTransform CenterX="0" CenterY="0"
+                                            ScaleX="{Binding Path=Value, ElementName=ZoomSlider, Mode=Default,Converter={StaticResource SliderConverter}}"
+                                            ScaleY="{Binding Path=Value, ElementName=ZoomSlider, Mode=Default,Converter={StaticResource SliderConverter}}" />
+                        </Image.LayoutTransform>
+                    </Image>
+
+
+                </Grid>
+            </ScrollViewer>
+            <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Stretch"  />
+            <!---->
+            <Grid Grid.Column="2" Grid.Row="0">
+                <TabControl>
+                   <TabItem Header="Text">
+                            <Grid>
+                                <ToggleButton x:Name="EditorEditToggle" Panel.ZIndex="2" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="10"
+  Style="{StaticResource MaterialDesignActionToggleButton}"
+  ToolTip="Disable Text Editing">
+                                    <ToggleButton.Content>
+                                        <material:PackIcon Kind="Edit" />
+                                    </ToggleButton.Content>
+                                    <material:ToggleButtonAssist.OnContent>
+                                        <material:PackIcon Kind="EditOff" />
+                                    </material:ToggleButtonAssist.OnContent>
+                                </ToggleButton>
+                                <toolkit:RichTextBox Padding="10" FontSize="16"
+                                                     
+                                             IsReadOnly="{Binding ElementName=EditorEditToggle,Path=IsChecked, Mode=OneWay,NotifyOnTargetUpdated=True}"
+                                         VerticalAlignment="Stretch" 
+                                         VerticalScrollBarVisibility="Auto" 
+                                         VerticalContentAlignment="Top"
+                                         x:Name="Transcription_Editor"
+                                         TextChanged="Transcription_Editor_TextChanged"
+                                         >
+                                    <toolkit:RichTextBox.TextFormatter>
+                                        <toolkit:PlainTextFormatter />
+                                    </toolkit:RichTextBox.TextFormatter>
+                                </toolkit:RichTextBox>
+                            </Grid>
+                      
+                    </TabItem>
+                    <TabItem Header="Matching Text">
+                        <ItemsControl Margin="0" Width="{Binding ElementName=ImageCentral,Path=Width}" Height="{Binding ElementName=ImageCentral,Path=Height}" ClipToBounds="True" Panel.ZIndex="3" ItemsSource="{Binding WordInfos}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <Canvas IsItemsHost="True" Name="canvasImage3" ClipToBounds="True" Height="{Binding ElementName=ImageCentral,Path=Height}"
+                            Width="{Binding ElementName=ImageCentral,Path=Width}">
+                                        <Canvas.LayoutTransform>
+                                            <ScaleTransform CenterX="0" CenterY="0"
+                                            ScaleX="{Binding Path=Value, ElementName=ZoomSlider, Mode=Default,Converter={StaticResource SliderConverter}}"
+                                            ScaleY="{Binding Path=Value, ElementName=ZoomSlider, Mode=Default,Converter={StaticResource SliderConverter}}" />
+                                        </Canvas.LayoutTransform>
+                                    </Canvas>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemContainerStyle>
+                                <Style TargetType="ContentPresenter">
+                                    <Setter Property="Canvas.Left" Value="{Binding Rect.X,  Mode=OneWay}" />
+                                    <Setter Property="Canvas.Top" Value="{Binding Rect.Y,  Mode=OneWay}"  />
+                                </Style>
+                            </ItemsControl.ItemContainerStyle>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBox FontSize="16" Width="{Binding Rect.Width}" Text="{Binding Id}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </TabItem>
+                    <TabItem Header="Ideal Text Distribution">
+                        <ItemsControl Margin="0" Width="{Binding ElementName=ImageCentral,Path=Width}" Height="{Binding ElementName=ImageCentral,Path=Height}" ClipToBounds="True" Panel.ZIndex="3" ItemsSource="{Binding TextViews}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <Canvas IsItemsHost="True" Name="canvasImage3" ClipToBounds="True" Height="{Binding ElementName=ImageCentral,Path=Height}"
+                            Width="{Binding ElementName=ImageCentral,Path=Width}">
+                                        <Canvas.LayoutTransform>
+                                            <ScaleTransform CenterX="0" CenterY="0"
+                                            ScaleX="{Binding Path=Value, ElementName=ZoomSlider, Mode=Default,Converter={StaticResource SliderConverter}}"
+                                            ScaleY="{Binding Path=Value, ElementName=ZoomSlider, Mode=Default,Converter={StaticResource SliderConverter}}" />
+                                        </Canvas.LayoutTransform>
+                                    </Canvas>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemContainerStyle>
+                                <Style TargetType="ContentPresenter">
+                                    <Setter Property="Canvas.Left" Value="{Binding Rect.X,  Mode=OneWay}" />
+                                    <Setter Property="Canvas.Top" Value="{Binding Rect.Y,  Mode=OneWay}"  />
+                                </Style>
+                            </ItemsControl.ItemContainerStyle>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBox FontSize="16" Width="{Binding Rect.Width}" Text="{Binding Transcription.Text}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </TabItem>
+                </TabControl>
+                
+            </Grid>
+
+        </Grid>
+
+        <StatusBar Margin="0,0,0,0" Grid.Column="0" Grid.Row="3">
+            <StatusBarItem Margin="10 0 0 0">
+                <TextBlock Text="Image Name:" />
+            </StatusBarItem>
+            <StatusBarItem Margin="5,0,20,0" MinWidth="150">
+                <TextBlock FontWeight="Bold" Name="textblock_ImageName" Text="" />
+            </StatusBarItem>
+            <StatusBarItem>
+                <TextBlock Text="Width:" />
+            </StatusBarItem>
+            <StatusBarItem MinWidth="50" Margin="5,0,20,0">
+                <TextBlock FontWeight="Bold" Name="textblock_width" Text="" />
+            </StatusBarItem>
+            <StatusBarItem>
+                <TextBlock Text="Height:" />
+            </StatusBarItem>
+            <StatusBarItem MinWidth="50" Margin="5,0,0,0">
+                <TextBlock FontWeight="Bold" Name="textblock_height" Text="" />
+            </StatusBarItem>
+            <StatusBarItem Margin="100,0,0,0">
+                <TextBlock Text="Version:" />
+            </StatusBarItem>
+            <StatusBarItem Margin="5,0,0,0">
+                <TextBlock FontWeight="Bold" Text="{Binding AppVersion}" />
+            </StatusBarItem>
+        </StatusBar>
+        <StackPanel Grid.Column="0" Grid.Row="3" HorizontalAlignment="Right" Margin="0,0,6,0"
+                    VerticalAlignment="Bottom" Orientation="Horizontal">
+            <StatusBar Visibility="Collapsed" Margin="0,0,6,0" BorderThickness="0" HorizontalContentAlignment="Right"
+                       HorizontalAlignment="Right" Name="statusBar_FilterResults" VerticalContentAlignment="Center"
+                       VerticalAlignment="Center">
+                <StatusBarItem>
+                    <TextBlock Margin="0 0 0 4" Text="Filter Results:" />
+                </StatusBarItem>
+                <StatusBarItem>
+                    <Slider Width="100" Name="slider_results" Value="300" Maximum="300" Minimum="0"
+                            ValueChanged="Slider_results_ValueChanged" />
+                </StatusBarItem>
+            </StatusBar>
+            <StatusBar Name="statusBar1" BorderThickness="0" VerticalContentAlignment="Center"
+                       VerticalAlignment="Center" Margin="6,0,6,0" HorizontalContentAlignment="Right"
+                       HorizontalAlignment="Right">
+                <StatusBarItem>
+                    <TextBlock Margin="0 0 0 4" Name="slider_minus" Text="Zoom: -"
+                               MouseLeftButtonDown="Slider_minus_MouseLeftButtonDown" />
+                </StatusBarItem>
+                <StatusBarItem>
+                    <Slider TickPlacement="BottomRight" Width="200" Name="ZoomSlider" HorizontalAlignment="Right"
+                            Value="1" Minimum="0.05" Maximum="2.0" LargeChange="0.5" SmallChange="0.02"
+                            IsSnapToTickEnabled="True" TickFrequency="0.1" ToolTip="Zoom the Image" Tag="343"
+                            HorizontalContentAlignment="Right" />
+                </StatusBarItem>
+                <StatusBarItem>
+                    <TextBlock Margin="0 0 0 4" Name="slider_plus" Text="+"
+                               MouseLeftButtonDown="Slider_plus_MouseLeftButtonDown" />
+                </StatusBarItem>
+            </StatusBar>
+
+        </StackPanel>
+
+
+    </Grid>
+    <metro:MetroWindow.Flyouts>
+        <metro:FlyoutsControl>
+            <metro:Flyout Header="Word Information" Position="Right" IsOpen="False">
+
+            </metro:Flyout>
+        </metro:FlyoutsControl>
+    </metro:MetroWindow.Flyouts>
+</metro:MetroWindow>
